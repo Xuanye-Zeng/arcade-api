@@ -1,0 +1,28 @@
+{
+  "name": "arcade-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend for The Arcade's two-player Battleship: accounts, sessions and game state.",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "start": "node src/index.js",
+    "db:setup": "node --env-file-if-exists=.env scripts/setup-db.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "Xuanye Zeng",
+  "license": "MIT",
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@hono/zod-validator": "^0.9.1",
+    "@xuanye-zeng/arcade-core": "^1.2.0",
+    "bcrypt": "^6.0.0",
+    "hono": "^4.13.22",
+    "pg": "^8.23.1",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.7"
+  }
+}
