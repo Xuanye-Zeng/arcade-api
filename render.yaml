@@ -1,13 +1,19 @@
-# Render Blueprint for the API. DATABASE_URL is filled in on the dashboard,
-# not here, so the connection string never ends up in the repository.
+# Render Blueprint for the API. Both database URLs are filled in on the
+# dashboard, not here, so the connection strings never end up in the repository.
 services:
   - type: web
     name: arcade-api
     runtime: node
     plan: free
+    # The Neon database is in AWS us-east-2, which is Render's Ohio region.
+    region: ohio
     buildCommand: npm ci && npm run db:setup
     startCommand: npm start
     healthCheckPath: /
     envVars:
+      # Pooled (-pooler) URL, for the running server
       - key: DATABASE_URL
+        sync: false
+      # Direct URL, for creating the tables during the build
+      - key: DATABASE_URL_UNPOOLED
         sync: false

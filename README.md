@@ -19,25 +19,35 @@ the same package the frontend uses.
 
 ```sh
 npm install
-cp .env.example .env   # then paste your Neon connection string into it
-npm run db:setup       # creates the tables; safe to run again
-npm run dev            # http://localhost:3000, restarts on changes
+npx neon@latest env pull   # writes both Neon URLs into .env (needs `neon login`)
+npm run db:setup           # creates the tables; safe to run again
+npm run dev                # http://localhost:3000, restarts on changes
 npm test
 ```
+
+Without the Neon CLI, copy `.env.example` to `.env` and paste the two
+connection strings from the Neon dashboard. `neon.ts` is the Neon project
+config the CLI reads; the server itself doesn't use it.
 
 Needs Node 22 or newer (`--env-file-if-exists`).
 
 | Variable | What it is |
 | --- | --- |
-| `DATABASE_URL` | Postgres connection string. On Render it is set in the dashboard. |
+| `DATABASE_URL` | Neon's pooled connection string (host ends in `-pooler`). The server uses it. |
+| `DATABASE_URL_UNPOOLED` | The direct connection string. Only `npm run db:setup` uses it, since Neon advises against schema changes through the pooler. Falls back to `DATABASE_URL`. |
 | `PORT` | Port to listen on. Render sets it; defaults to 3000. |
+
+The server talks to Neon through node-postgres (`pg`) with a small pool, which
+suits a long-running server like this one. Neon's serverless driver is meant
+for edge and serverless functions.
 
 ## Deploying to Render
 
 `render.yaml` describes the service: `npm ci && npm run db:setup` to build,
-`npm start` to run. After creating the service, add `DATABASE_URL` under
-Environment. The free plan sleeps after 15 minutes without traffic, so the
-first request after that takes up to a minute.
+`npm start` to run, in the Ohio region because the database is in AWS
+us-east-2. When you create it, fill in `DATABASE_URL` and
+`DATABASE_URL_UNPOOLED`. The free plan sleeps after 15 minutes without
+traffic, so the first request after that takes up to a minute.
 
 ## Data
 
