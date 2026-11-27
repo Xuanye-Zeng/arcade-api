@@ -1,0 +1,13 @@
+# Render Blueprint for the API. DATABASE_URL is filled in on the dashboard,
+# not here, so the connection string never ends up in the repository.
+services:
+  - type: web
+    name: arcade-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run db:setup
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false
