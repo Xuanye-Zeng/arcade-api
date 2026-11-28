@@ -5,6 +5,9 @@ It's a Node server built with [Hono](https://hono.dev), with Postgres (hosted on
 Neon) for storage. It handles accounts, sessions, and the whole state of every
 game: where the ships are, whose turn it is, what each shot hit, and who won.
 
+- **Live API:** https://arcade-api-3l63.onrender.com
+- **The site that uses it:** https://arcade-cjec.onrender.com
+
 The browser never talks to this API. Every request comes from the SvelteKit
 server in the `arcade` repo, which keeps the session token in an httpOnly
 cookie and passes it on as a Bearer header. That's also why there are no CORS
